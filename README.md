@@ -1,73 +1,35 @@
+# BERT fine-tuning for text emotion classification
 
-# 🤖 BERT Fine-Tuning for Emotion Detection
+This educational research repository demonstrates a fine-tuning workflow for emotion-labeled text using `bert-base-uncased`, PyTorch and Hugging Face Transformers.
 
-This repository contains the training pipeline for a BERT-based emotion classifier using the [SMILE dataset](https://github.com/huggingface/datasets/blob/main/datasets/smile/README.md). The resulting model was used in my deployed [Multimodal Emotion Classifier](https://github.com/sshweta13/Multimodal-Emotion-Classifier), which performs real-time emotion recognition using both text and facial expressions.
+[Related Gradio prototype](https://github.com/sshweta13/Multimodal-Emotion-Classifier) · [Portfolio](https://shwetasingh.dev)
 
----
+## Experiment workflow
 
-## 🚀 Project Overview
+1. Load the SMILE Twitter Emotion dataset; filter multi-label rows and uncoded examples.
+2. Construct the category-to-index mapping from the retained data.
+3. Create a stratified 85/15 training/validation split (random state 17).
+4. Tokenize text to a maximum sequence length of 256 tokens.
+5. Fine-tune BERT using AdamW and a linear learning-rate schedule.
+6. Evaluate validation loss, weighted F1 and per-class accuracy; save checkpoints.
 
-This project demonstrates how to:
-- Preprocess and tokenize emotion-labeled text
-- Fine-tune a BERT model (`bert-base-uncased`) using Hugging Face Transformers
-- Evaluate model performance for emotion classification
-- Save and export the model for later deployment
+## Files
 
----
+- [Training notebook](Sentiment_Analysis_with_Deep_Learning_using_BERT.ipynb): complete exploratory workflow.
+- [Python script](sentiment_analysis_with_deep_learning_using_bert.py): exported notebook code.
+- `requirements.txt`: original dependency list.
+- `smile-annotations-final.csv`: dataset file included in the existing repository.
 
-## 🧠 Technologies Used
+## Dataset and attribution
 
-- Python 🐍
-- PyTorch
-- Hugging Face Transformers
-- scikit-learn
-- pandas
-- Google Colab (for training environment)
+Wang et al. (2016), *SMILE Twitter Emotion dataset*, figshare. [Dataset citation and source](https://doi.org/10.6084/m9.figshare.3187909.v2). Refer to the original dataset's terms before redistributing or reusing data.
 
----
+The notebook identifies the training labels and mapping from the data rather than imposing a fixed five-label scheme. Store the exact mapping with any trained checkpoint and verify it when integrating the model into an app.
 
-## 📂 Project Structure
+## Reproducibility and limitations
 
-```
-bert-emotion-training/
-├── Sentiment_Analysis_with_Deep_Learning_using_BERT.ipynb   # Main training notebook
-├── sentiment_analysis_with_deep_learning_using_bert.py      # Script version
-├── smile-annotations-final.csv                              # Training dataset
-├── model_output/                                            # Optional: for saved model
-├── requirements.txt                                         # Package dependencies
-└── README.md
-```
+Run the notebook in an isolated Python environment with compatible versions of PyTorch, Transformers, pandas and scikit-learn. The original experiment uses a validation split, not an independently reserved test set. Class imbalance, duplicate-aware splits, seed placement and checkpoint selection deserve additional evaluation before making generalization claims.
 
----
+No new performance claims are made here. This repository preserves an educational training workflow; it is not a production-ready emotion service.
 
-## 🧪 Model Summary
-
-| Property           | Value                  |
-|--------------------|------------------------|
-| Base Model         | `bert-base-uncased`    |
-| Dataset            | SMILE                  |
-| Task               | Emotion classification |
-| Output Labels      | happy, sad, angry, fear, neutral |
-| Evaluation Metric  | Accuracy, F1-score     |
-
----
-
-## 🔗 Related Work
-
-🎭 This model is integrated into the **Multimodal Emotion Classifier** app:  
-[GitHub Repo](https://github.com/sshweta13/Multimodal-Emotion-Classifier)  
-[Live Demo (Hugging Face)](https://huggingface.co/spaces/sshweta13/Multimodal_Emotion_Classifier)
-
----
-
-## 📈 Future Improvements
-
-- Integrate emotion intensity scoring
-- Explore multilingual fine-tuning (e.g., BERT multilingual)
-- Upload model weights to Hugging Face Model Hub
-
----
-
-## 📜 License
-
-This project is shared for educational and learning purposes. Contact me if you'd like to collaborate or build upon it.
+[View more projects](https://shwetasingh.dev)
